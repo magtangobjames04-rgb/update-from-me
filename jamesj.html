@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>nakakairita</title>
+   <link href="https://fonts.cdnfonts.com/css/filosofia-unicase" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/suburbia" rel="stylesheet">               
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script defer src="sample.js"></script>
+  
+    <style>
+  
+  body {
+      background-image: url('pink.jpeg');
+      background-size: 250px;
+      background-position: center;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-family: Suburbia;
+      margin-right: 0;
+      padding: 20px;
+    }
+    
+    
+    
+      
+    
+    .container{
+       text-align: justify;
+      line-height: 1.6;
+      background-color: rgba(80, 200, 120, 0.5);
+      padding: 20px;
+      justify-content: center;
+      font-family: 'SUBURBIA', sans-serif;
+      align-items: center;
+      text-align: center;
+      border-radius: 10px;
+      margin-top: 20px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+    }
+     p {
+         font-size: 5rem;
+         color: pink;
+         font-weight: solid;
+         text-shadow: 0 5px 10px green;
+     }
+    
+    
+    .p1    {
+         font-size: .8rem;
+         color: white;
+         font-weight: bold;
+        font-family: 'Filosofia Unicase', sans-serif;
+        text-shadow: 0 5px 10px green;
+     }
+  
+     button {
+     background: pink;
+     color: black;
+     outline: none;
+     justify-content: center;
+      align-items: center;
+      text-align: center;
+     border: rgb(222, 93, 131) solid 1px;
+     font-size: .8rem;
+     padding: 10px;
+     margin-top: 5px;
+     border-radius: 20px;
+    }
+    
+       button:hover {
+      background: rgb(222, 93, 131);    
+      transform: translateY(-5px);
+      
+    }
+    
+        .btn1{
+     background: pink;
+     color: black;
+     outline: none;            
+     font-family: 'Filosofia Unicase', sans-serif;
+     justify-content: center;
+      align-items: center;
+      text-align: center;
+     border: rgb(222, 93, 131) solid 1px;
+     font-size: .8rem;
+     padding: 10px;
+     margin-top: 5px;
+     font-weight: bold;
+     border-radius: 20px;
+    }
+    
+    .btn1:hover {
+      background: rgb(222, 93, 131);    
+      transition: 1s ease-in-out;
+      transform: translateY(-5px)
+    }
+    
+    .time-display{
+       background: linear-gradient(160deg, pink 30%, lightgreen 70%);
+       padding: 10px;
+       border-radius: 20px;
+        color: black;
+        font-size: 3rem;
+    }
+     
+    .date-display{
+       background: linear-gradient(160deg, pink 30%, lightgreen 70%);
+       padding: 10px;
+       border-radius: 20px;
+        color: black;
+        font-family: times new roman, arial;
+        font-weight: bold;
+        font-size: .8rem;
+        margin-top: 5px;
+    }
+     
+    
+    input{
+      background: lightgreen;
+      border-radius: 30px;        
+      padding: 10px; 
+      padding-left: 5px;
+      padding-right: 5px;
+      font-family: 'SUBURBIA', sans-serif;  
+      font-size: 1.5rem;      
+      text-align: center;
+      justify-content: center;
+      align-items: center;
+      color: black;
+      border: solid green 1px;         
+    }
+    
+    input:hover{
+     border: green solid 2px;
+     outline: none;
+          
+    }
+    
+    h2{
+        font-family: 'Filosofia Unicase', sans-serif;    
+       font-size: 20px;
+       margin-bottom: 5px;
+      
+    }
+    
+    h3{
+        font-family: 'Filosofia Unicase', sans-serif;
+      font-size: 20px;
+       margin-bottom: 5px;
+      
+    }
+    
+    .alarm-input {
+      padding: 7px;
+      font-family: 'SUBURBIA', sans-serif; 
+      margin: 2px;    
+      width: 50px;       
+      font-size: 1rem;
+      }
+    
+    .active-alarm {
+            animation: pulse 1.5s infinite;
+            background-color: #ffeaa7 !important;
+           text-align: left;
+           justify-content: left;
+           align-items: left;     
+        }
+    
+    span {
+     font-family: 'SUBURBIA', sans-serif;  
+    }
+    
+    .delete-alarm {
+           text-align: left;
+           justify-content: left;
+           align-items: left;  
+           font-size: .5rem;        
+    }
+  
+    .set-alarm-btn{
+        padding: 10px;
+        margin: 2px;
+        margin-top: 10px;
+        font-weight: bold;
+        font-family: 'Filosofia Unicase', sans-serif; 
+        
+    }
+    
+    .alarm-item {
+        background: green;
+        font-family: 'SUBURBIA', sans-serif; 
+        padding: 5px;
+        border-radius: 20px;
+        width: 50px;
+        align-items: center;
+        margin-top: 5px;
+        
+    }
+  
+  @keyframes glowing {
+      0% {background-position: 0 0;} 
+      50% {background-position: 400% 0;}
+      100% {background-position: 0 0;}
+   }
+  
+ </style>
+  </head>
+  
+<body>
+    <center>
+            
+        <div class="container">
+            <p id="greeting">WELCOME</p>
+            <p class="p1" id="ps"></p>
+        
+        <div class="time-display" id="timeDisplay">00:00:00</div>
+        <div class="date-display" id="dateDisplay">Monday, January 1, 2023</div>
+        
+          <div class="alarm-section">
+            <h2>Alarm</h2>
+            <div class="alarm-controls">
+                <input type="number" id="alarmHour" class="alarm-input" placeholder="HH">
+                <span>:</span>
+                <input type="number" id="alarmMinute" class="alarm-input" placeholder="MM">
+                  </div>
+              <button class="set-alarm-btn" id="setAlarmBtn">Set Alarm</button>
+          
+            <div class="alarm-message" id="alarmMessage"></div>
+            
+            <div class="alarm-list" id="alarmList">
+                <h3>Active Alarms</h3>
+                <!-- Alarms will be added here dynamically -->
+            </div>
+        </div>  <br>  <br>  <br>
+                    <input id="nameInput" placeholder="enter your name" value="IVAN">
+            <br> <br>
+            <button class="btn1" onclick="
+               getGreeting();
+         ">Greetings</button>
+                    </div>
+                         </center>
+    <script>        
+    let alarms = [];
+    let alarmSound = null;
+    
+    
+       
+    document.getElementById('setAlarmBtn').addEventListener('click', function() {
+                const hours = document.getElementById('alarmHour').value;
+                const minutes = document.getElementById('alarmMinute').value;
+                addAlarm(hours, minutes);
+            });
+    
+    function checkAlarms(currentHours, currentMinutes) {
+            const now = new Date();
+            const currentTimeInMinutes = parseInt(currentHours) * 60 + parseInt(currentMinutes);
+            
+            for (let i = 0; i < alarms.length; i++) {
+                const alarm = alarms[i];
+                const alarmTimeInMinutes = alarm.hours * 60 + alarm.minutes;
+                
+                if (alarmTimeInMinutes === currentTimeInMinutes) {
+                    triggerAlarm(alarm);
+                }
+            }
+        }
+        
+        // Function to trigger an alarm
+        function triggerAlarm(alarm) {
+            // Create alarm sound if it doesn't exist
+            if (!alarmSound) {
+                alarmSound = new Audio("Conan Gray - Caramel (Official Music Video).mp3");      }
+            
+            // Play alarm sound in a loop
+            alarmSound.loop = true;
+            alarmSound.play().catch(e => {
+                console.log("Audio play failed:", e);
+            });
+            
+            // Show alert
+            alert(`ALARM! ⏰\nIt's ${String(alarm.hours).padStart(2, '0')}:${String(alarm.minutes).padStart(2, '0')}`);
+            
+            // Stop alarm after 10 seconds
+            setTimeout(() => {
+                if (alarmSound) {
+                    alarmSound.pause();
+                    alarmSound.currentTime = 0;
+                }
+            }, 30000);
+        }
+        
+        // Function to add an alarm
+        function addAlarm(hours, minutes) {
+            // Validate input
+            if (hours === '' || minutes === '') {
+                document.getElementById('alarmMessage').textContent = 'Please enter both hours and minutes';
+                return;
+            }
+            
+            hours = parseInt(hours);
+            minutes = parseInt(minutes);
+            
+            if (isNaN(hours) || hours < 0 || hours > 23) {
+                document.getElementById('alarmMessage').textContent = 'Please enter hours between 0 and 23';
+                return;
+            }
+            
+            if (isNaN(minutes) || minutes < 0 || minutes > 59) {
+                document.getElementById('alarmMessage').textContent = 'Please enter minutes between 0 and 59';
+                return;
+            }
+            
+            // Check if alarm already exists
+            for (let i = 0; i < alarms.length; i++) {
+                if (alarms[i].hours === hours && alarms[i].minutes === minutes) {
+                    document.getElementById('alarmMessage').textContent = 'This alarm already exists';
+                    return;
+                }
+            }
+            
+            // Add alarm to list
+            const alarm = {
+                hours: hours,
+                minutes: minutes,
+                id: Date.now() // Unique ID for the alarm
+            }; 
+            
+            alarms.push(alarm);
+            renderAlarms();
+            
+            // Clear message and input fields
+            document.getElementById('alarmMessage').textContent = '';
+            document.getElementById('alarmHour').value = '';
+            document.getElementById('alarmMinute').value = '';
+        }
+        
+        // Function to remove an alarm
+        function removeAlarm(id) {
+            alarms = alarms.filter(alarm => alarm.id !== id);
+            renderAlarms();
+        }
+        
+        // Function to render alarms in the list
+        function renderAlarms() {
+            const alarmList = document.getElementById('alarmList');
+            
+            // Clear current list except the heading
+            while (alarmList.childNodes.length > 1) {
+                alarmList.removeChild(alarmList.lastChild);
+            }
+            
+            alarms.forEach(alarm => {
+                const alarmItem = document.createElement('div');
+                alarmItem.className = 'alarm-item';
+                alarmItem.innerHTML = `
+                    <span>${String(alarm.hours).padStart(2, '0')}:${String(alarm.minutes).padStart(2, '0')}</span>
+                    <button class="delete-alarm" data-id="${alarm.id}">Delete</button>
+                `;
+                alarmList.appendChild(alarmItem);
+                 
+            }); 
+            
+            // Add event listeners to delete buttons
+            document.querySelectorAll('.delete-alarm').forEach(button => {
+                button.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    removeAlarm(id);
+                });
+            });
+        }
+
+    
+    
+     function getGreeting() {
+         const now = new Date();
+          const hour = now.getHours();
+                const name = document.getElementById('nameInput').value || 'FROM JAMES';
+                
+                let result = '';
+                
+                if (hour >= 1 && hour < 12) {
+                   result = `GOOD MORNING, ${name}!`;
+                } else if (hour >= 12 && hour < 18) {
+                    result = `GOOD AFTERNOON, ${name}!`;
+                } else if (hour >= 18 && hour < 24) {
+                    result = `GOOD EVENING, ${name}!`;
+                } else {
+        result = `GOOD NIGHT, ${name}!`;
+                }
+                    
+                        document.getElementById('greeting').textContent = result;
+    
+                        alert(`The time of the day is ${hour}. ${result}`)
+                    
+     }
+  
+
+
+    function reminder () {
+        const now = new Date();
+          const hour = now.getHours();
+                
+        let greeting = '';
+        
+        if (hour >= 0 && hour < 11) {
+            greeting = `EAT YOUR BREAKFAST NA!`;
+        }
+        else if (hour >= 11 && hour < 13) {
+            greeting = `EAT YOUR LAUNCH NA!`;
+        }  else if (hour >= 13 && hour < 18) {
+            greeting = `EAT YOUR SNACKS NA!`;
+        } else if (hour >= 18 && hour < 22) {
+            greeting = `EAT YOUR DINNER NA!`;
+        } else {
+            greeting = `BAKIT KA NAGPAPAGUTOM?`;
+        }
+        
+         document.getElementById('ps').textContent = `PS: ${greeting}`;
+        alert(`${greeting}`);
+         alert('i love you - james')
+    }
+    
+    
+
+                
+    
+    // Function to update time display
+    function updateTime() {
+        const now = new Date();
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const seconds = String(now.getSeconds()).padStart(2, '0');
+        
+        document.getElementById('timeDisplay').textContent = `${hours}:${minutes}:${seconds}`;
+        
+        // Update date display
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('dateDisplay').textContent = now.toLocaleDateString('en-US', options);
+        
+        // Inside updateTime() function, after setting timeDisplay
+checkAlarms(hours, minutes);
+    }
+    
+    function init() {
+        // Update time immediately and then every second
+        updateTime();
+        setInterval(updateTime, 1000);
+    }
+    
+    window.addEventListener('load', init);
+    window.addEventListener('load', getGreeting);
+    window.addEventListener('load', reminder);
+
+    </script> 
+    
+                    
+</body>
+</html>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
